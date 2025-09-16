@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artist Liberty • Books</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <h1 class="brand">Artist Liberty Library</h1>
+      <p class="tagline">Add, update, and curate your books with style.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="card__title">Current Books</h2>
+      <% if (books.length === 0) { %>
+        <p class="empty">No books yet. Add your first one below!</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Title</th><th>Author</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% books.forEach(b => { %>
+                <tr>
+                  <td><%= b.id %></td>
+                  <td><%= b.title %></td>
+                  <td><%= b.author %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h3 class="card__title">Add a New Book</h3>
+        <form class="form" method="POST" action="/books">
+          <label class="field">
+            <span>Book Title</span>
+            <input required name="title" type="text" placeholder="e.g., Brave New World" />
+          </label>
+          <label class="field">
+            <span>Author Name</span>
+            <input required name="author" type="text" placeholder="e.g., Aldous Huxley" />
+          </label>
+          <button class="btn" type="submit">Add Book</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3 class="card__title">Update Book ID 1</h3>
+        <p class="muted">
+          Sets Title to <strong>“Harry Potter”</strong> and Author to <strong>“J.K Rowling”</strong>.
+        </p>
+        <form method="POST" action="/books/1/update">
+          <button class="btn" type="submit">Update Book ID 1</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3 class="card__title">Delete Book with Highest ID</h3>
+        <p class="muted">Removes the book whose <em>ID</em> is currently the largest.</p>
+        <form method="POST" action="/books/delete-highest">
+          <button class="btn btn--danger" type="submit">Delete Highest ID</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Artist Liberty</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
