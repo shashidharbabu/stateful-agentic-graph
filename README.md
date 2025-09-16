@@ -18,5 +18,5 @@ This repository contains code and resources for Homework 2 of the DATA 236 Distr
 
 ---
 
-Shashidhar Babu P V D
-018174494
+- Shashidhar Babu P V D
+- 018174494
